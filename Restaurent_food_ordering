@@ -1,0 +1,103 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "private_outputs": true,
+      "provenance": [],
+      "authorship_tag": "ABX9TyOstsH2+6kMJXfyvTbVsYwg",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/Reddy8790/CRUD_RESTAPI/blob/main/Restaurent_food_ordering\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "hUos4z3pyFl2"
+      },
+      "outputs": [],
+      "source": [
+        "class Restaurant:\n",
+        "\n",
+        "    def __init__(self):\n",
+        "        self.menu = {\n",
+        "            \"Idly\": 30,\n",
+        "            \"Dosa\": 50,\n",
+        "            \"Poori\": 40,\n",
+        "            \"Meals\": 100,\n",
+        "            \"Biryani\": 150\n",
+        "        }\n",
+        "\n",
+        "    def display_menu(self):\n",
+        "        print(\"\\n----- RESTAURANT MENU -----\")\n",
+        "        for food, price in self.menu.items():\n",
+        "            print(food, \":\", \"Rs.\", price)\n",
+        "\n",
+        "    def generate_bill(self, customer_name, orders):\n",
+        "        total = 0\n",
+        "\n",
+        "        print(\"\\n----- CUSTOMER BILL -----\")\n",
+        "        print(\"Customer Name:\", customer_name)\n",
+        "\n",
+        "        for food, quantity in orders.items():\n",
+        "            price = self.menu[food]\n",
+        "            amount = price * quantity\n",
+        "            total += amount\n",
+        "\n",
+        "            print(food, \"x\", quantity, \"=\", amount)\n",
+        "\n",
+        "        gst = total * 5 / 100\n",
+        "        final_amount = total + gst\n",
+        "\n",
+        "        print(\"-------------------------\")\n",
+        "        print(\"Total Amount: Rs.\", total)\n",
+        "        print(\"GST (5%): Rs.\", gst)\n",
+        "        print(\"Final Bill: Rs.\", final_amount)\n",
+        "        print(\"-------------------------\")\n",
+        "\n",
+        "\n",
+        "# Create restaurant object\n",
+        "r = Restaurant()\n",
+        "\n",
+        "# method  creation\n",
+        "r.display_menu()\n",
+        "\n",
+        "# Customer 1\n",
+        "r.generate_bill(\"Customer 1\", {\n",
+        "    \"Idly\": 2,\n",
+        "    \"Dosa\": 1\n",
+        "})\n",
+        "\n",
+        "# Customer 2\n",
+        "r.generate_bill(\"Customer 2\", {\n",
+        "    \"Biryani\": 1,\n",
+        "    \"Poori\": 2\n",
+        "})\n",
+        "\n",
+        "# Customer 3\n",
+        "r.generate_bill(\"Customer 3\", {\n",
+        "    \"Meals\": 1,\n",
+        "    \"Dosa\": 2\n",
+        "})\n"
+      ]
+    }
+  ]
+}
